@@ -1,0 +1,5 @@
+# Imágenes y fuentes: binarios, no cambiar finales de línea
+*.jpeg binary
+*.jpg binary
+*.png binary
+*.woff2 binary

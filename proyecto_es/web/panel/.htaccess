@@ -1,0 +1,5 @@
+# Nadie puede descargar la configuración desde el navegador
+<Files "config_panel.php">
+    Require all denied
+</Files>
+Options -Indexes

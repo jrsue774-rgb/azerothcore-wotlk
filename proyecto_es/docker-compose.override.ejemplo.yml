@@ -1,0 +1,17 @@
+services:
+  ac-worldserver:
+    environment:
+      AC_SOAP_ENABLED: "1"
+      AC_SOAP_IP: "0.0.0.0"
+  phpmyadmin-wow:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin-wow
+    networks:
+      - ac-network
+    environment:
+      - PMA_HOST=ac-database
+      - PMA_PORT=3306
+    ports:
+      - "8080:80"
+    depends_on:
+      - ac-database

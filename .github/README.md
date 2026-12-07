@@ -1,3 +1,25 @@
+# Servidor WoW 3.3.5a con AzerothCore: proyecto de Base de Datos
+
+Esta es una copia (fork) de [AzerothCore](https://github.com/azerothcore/azerothcore-wotlk) que usamos para nuestra exposición de **Base de Datos**.
+Montamos un servidor privado de World of Warcraft 3.3.5a con Docker, y a su base de datos MySQL le agregamos una página web en español.
+
+**Lo que hicimos** (todo está en la carpeta [`proyecto_es/`](../proyecto_es/)):
+
+- **Registro de cuentas:** una página web crea la cuenta del juego enviando un comando al servidor (SOAP).
+- **Panel en español:** muestra cuentas, personajes y reinos con **vistas SQL** (base `acore_es`), con un usuario que **solo puede leer**.
+- **Crear NPC:** una página para crear personajes no jugadores propios (entry ≥ 9000000) y verlos en el juego.
+- **Guía de la exposición** y **mapa del código** (en qué archivo y línea está cada cosa).
+
+**Lo que no se sube:** contraseñas, archivos de configuración reales, datos de la base de datos ni registros (logs).
+El código del servidor (`src/`) no se modificó.
+
+Los pasos para instalarlo están en [`proyecto_es/README.md`](../proyecto_es/README.md).
+Los compañeros se conectan al servidor por **Tailscale**, un programa que arma una red privada entre computadoras como si estuvieran en la misma casa.
+
+---
+
+*Debajo sigue el README original de AzerothCore.*
+
 # ![logo](https://raw.githubusercontent.com/azerothcore/azerothcore.github.io/master/images/logo-github.png) AzerothCore
 
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)

@@ -1,0 +1,5 @@
+# Archivos que nadie puede abrir desde el navegador (contienen claves o datos internos)
+<FilesMatch "^(config\.php|config_npc\.php|npc_creados\.json)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Registro — Servidor WoW 3.3.5a</title>
+<link rel="stylesheet" href="/wow/estilo.css">
+</head>
+
+<body>
+
+    <!-- Barra superior: copia estática de /wow/menu.php (esta página no ejecuta PHP) -->
+    <header class="barra">
+      <a class="marca" href="/wow/registro.html">
+        <svg class="marca-sello" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2 L36 9 V20 C36 29 29 35 20 38 C11 35 4 29 4 20 V9 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 9 L23 17 L31 17 L24.5 22 L27 30 L20 25 L13 30 L15.5 22 L9 17 L17 17 Z" fill="currentColor"/>
+        </svg>
+        <span><strong>Servidor WoW 3.3.5a</strong><small>AzerothCore en Docker</small></span>
+      </a>
+      <nav class="pestanas-menu" aria-label="Secciones">
+        <a href="/wow/registro.html" class="activa" aria-current="page">Registro</a>
+        <a href="/wow/crear_npc.php">Crear NPC</a>
+        <a href="/panel/">Panel en español</a>
+        <a href="#" class="enlace-pma" target="_blank" rel="noopener">phpMyAdmin</a>
+      </nav>
+    </header>
+    <script>
+      document.querySelectorAll(".enlace-pma").forEach(a => { a.href = location.protocol + "//" + location.hostname + ":8080/"; });
+    </script>
+
+    <main class="registro">
+    <div class="panel">
+
+        <img
+            class="imagen"
+            src="logo.jpeg"
+            alt="Logo del juego"
+        >
+
+        <form id="formRegistro">
+
+            <h1>Crear cuenta</h1>
+
+            <p class="subtitulo">
+                Regístrate para comenzar a jugar
+            </p>
+
+            <!-- USUARIO -->
+
+            <div class="campo">
+
+                <label for="usuario">
+                    Usuario
+                </label>
+
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Escribe tu usuario"
+                    autocomplete="username"
+                    minlength="3"
+                    maxlength="16"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CORREO -->
+
+            <div class="campo">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    placeholder="ejemplo@correo.com"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CONTRASEÑA -->
+
+            <div class="campo">
+
+                <label for="clave">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="clave"
+                    placeholder="Crea una contraseña"
+                    autocomplete="new-password"
+                    minlength="6"
+                    maxlength="10"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CONFIRMAR CONTRASEÑA -->
+
+            <div class="campo">
+
+                <label for="clave2">
+                    Repite la contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="clave2"
+                    placeholder="Repite tu contraseña"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- BOTÓN -->
+
+            <button type="submit" class="boton boton-oro">
+                Crear cuenta
+            </button>
+
+
+            <!-- Aquí aparecerán los mensajes
+                 de error o éxito -->
+
+            <p id="mensaje"></p>
+
+
+            <p class="enlace">
+                Después de registrarte,
+                podrás entrar al juego con tu usuario y contraseña.
+            </p>
+
+        </form>
+
+    </div>
+
+    </main>
+
+
+<script>
+
+    // registro.php debe estar en la misma carpeta
+    // que este archivo HTML.
+
+    const URL_SERVIDOR = "registro.php";
+
+
+    // Esperamos a que el usuario envíe el formulario
+
+    document
+        .getElementById("formRegistro")
+        .addEventListener("submit", async (e) => {
+
+            // Evita que la página se recargue
+
+            e.preventDefault();
+
+
+            // Elemento donde mostraremos los mensajes
+
+            const msg = document.getElementById("mensaje");
+
+            msg.style.color = "#ff9a9a";
+
+            msg.textContent = "";
+
+
+            // Obtenemos las contraseñas
+
+            const clave =
+                document.getElementById("clave").value;
+
+            const clave2 =
+                document.getElementById("clave2").value;
+
+
+            // Comprobamos que sean iguales
+
+            if (clave !== clave2) {
+
+                msg.textContent =
+                    "Las contraseñas no coinciden";
+
+                return;
+            }
+
+
+            // Creamos el objeto que enviaremos
+            // al servidor
+
+            const datos = {
+
+                usuario:
+                    document.getElementById("usuario")
+                    .value
+                    .trim(),
+
+                correo:
+                    document.getElementById("correo")
+                    .value
+                    .trim(),
+
+                clave: clave
+            };
+
+
+            try {
+
+                // Enviamos los datos a registro.php
+
+                const res = await fetch(URL_SERVIDOR, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify(datos)
+                });
+
+
+                // Convertimos la respuesta del servidor
+                // a formato JSON
+
+                const json = await res.json();
+
+
+              
+
+                if (!res.ok) {
+
+                    throw new Error(
+                        json.error ||
+                        "Error al registrarse"
+                    );
+                }
+
+
+                // Registro realizado correctamente
+
+                msg.style.color = "#7ee2a8";
+
+                msg.textContent =
+                    "Cuenta creada correctamente.";
+
+
+                // Limpiamos el formulario
+
+                e.target.reset();
+
+
+            } catch (err) {
+
+                // Mostramos el error
+
+                msg.style.color = "#ff9a9a";
+
+                msg.textContent = err.message;
+            }
+
+        });
+
+</script>
+
+</body>
+</html>
+

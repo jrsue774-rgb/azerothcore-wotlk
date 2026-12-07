@@ -1,0 +1,6 @@
+# Archivos con claves o datos reales: nunca se suben
+web/wow/config.php
+web/wow/config_npc.php
+web/panel/config_panel.php
+web/wow/npc_creados.json
+*.log
